@@ -1,0 +1,101 @@
+# 24 segments, each raises an accidental then restores it.
+# Every segment is a repeated measure; scope controls which pass the
+# accidental declaration takes effect in.
+tempo:120
+meter:4/4
+
+# segment 01: key 60, scope first
+scope:first
+|: k60+1:1 k60:1 k60=:1 k60:1 :|
+
+# segment 02: key 62, scope last
+scope:last
+|: k62-1:1 k62:1 k62=:1 k62:1 :|
+
+# segment 03: key 64, scope all
+scope:all
+|: k64+1:1 k64:1 k64=:1 k64:1 :|
+
+# segment 04: key 65, scope first
+scope:first
+|: k65-1:1 k65:1 k65=:1 k65:1 :|
+
+# segment 05: key 67, scope last
+scope:last
+|: k67+1:1 k67:1 k67=:1 k67:1 :|
+
+# segment 06: key 69, scope all
+scope:all
+|: k69-1:1 k69:1 k69=:1 k69:1 :|
+
+# segment 07: key 71, scope first
+scope:first
+|: k71+1:1 k71:1 k71=:1 k71:1 :|
+
+# segment 08: key 72, scope last
+scope:last
+|: k72-1:1 k72:1 k72=:1 k72:1 :|
+
+# segment 09: key 60, scope first
+scope:first
+|: k60+1:1 k60:1 k60=:1 k60:1 :|
+
+# segment 10: key 62, scope last
+scope:last
+|: k62-1:1 k62:1 k62=:1 k62:1 :|
+
+# segment 11: key 64, scope all
+scope:all
+|: k64+1:1 k64:1 k64=:1 k64:1 :|
+
+# segment 12: key 65, scope first
+scope:first
+|: k65-1:1 k65:1 k65=:1 k65:1 :|
+
+# segment 13: key 67, scope last
+scope:last
+|: k67+1:1 k67:1 k67=:1 k67:1 :|
+
+# segment 14: key 69, scope all
+scope:all
+|: k69-1:1 k69:1 k69=:1 k69:1 :|
+
+# segment 15: key 71, scope first
+scope:first
+|: k71+1:1 k71:1 k71=:1 k71:1 :|
+
+# segment 16: key 72, scope last
+scope:last
+|: k72-1:1 k72:1 k72=:1 k72:1 :|
+
+# segment 17: key 60, scope first
+scope:first
+|: k60+1:1 k60:1 k60=:1 k60:1 :|
+
+# segment 18: key 62, scope last
+scope:last
+|: k62-1:1 k62:1 k62=:1 k62:1 :|
+
+# segment 19: key 64, scope all
+scope:all
+|: k64+1:1 k64:1 k64=:1 k64:1 :|
+
+# segment 20: key 65, scope first
+scope:first
+|: k65-1:1 k65:1 k65=:1 k65:1 :|
+
+# segment 21: key 67, scope last
+scope:last
+|: k67+1:1 k67:1 k67=:1 k67:1 :|
+
+# segment 22: key 69, scope all
+scope:all
+|: k69-1:1 k69:1 k69=:1 k69:1 :|
+
+# segment 23: key 71, scope first
+scope:first
+|: k71+1:1 k71:1 k71=:1 k71:1 :|
+
+# segment 24: key 72, scope last
+scope:last
+|: k72-1:1 k72:1 k72=:1 k72:1 :|

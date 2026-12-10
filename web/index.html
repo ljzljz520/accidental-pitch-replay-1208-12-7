@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>变音声明回放谱板</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>变音声明回放谱板</h1>
+      <p class="subtitle">24 段先升音再还原 · 逐拍音高对照 · 重复小节声明作用域</p>
+    </div>
+    <div class="transport">
+      <button id="play" class="primary">播放</button>
+      <button id="stop">停止</button>
+      <label class="tempo">速度 <input id="tempo" type="range" min="40" max="240" step="1" /> <span id="tempoValue">120</span> BPM</label>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel timeline-panel">
+      <div class="panel-head">
+        <h2>进度</h2>
+        <div class="beat-readout">
+          <span id="beatLabel">第 0 拍</span>
+          <span id="instanceLabel" class="muted"></span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <input id="progress" type="range" min="0" max="192" step="0.001" value="0" />
+        <div id="progressSegments" class="progress-segments" aria-hidden="true"></div>
+        <div id="progressMarks" class="progress-marks" aria-hidden="true"></div>
+      </div>
+      <div class="jump-row">
+        <button id="jumpBefore">跳到声明前</button>
+        <button id="jumpAfter">跳到声明后</button>
+        <label class="select-jump">跳转目标
+          <select id="jumpSelect"></select>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel now-panel">
+      <div class="panel-head">
+        <h2>当前生效小节</h2>
+        <span id="scopeBadge" class="badge"></span>
+      </div>
+      <div id="nowPass" class="pass-strip"></div>
+      <div id="nowNotes" class="note-strip"></div>
+      <div id="declarationFocus" class="declaration-focus"></div>
+      <div class="audition-row">
+        <button id="auditionBefore">试听声明前</button>
+        <button id="auditionAfter">试听声明后</button>
+        <button id="auditionCompare" class="primary">A/B 对比</button>
+      </div>
+    </section>
+
+    <section class="panel decl-panel">
+      <div class="panel-head">
+        <h2>落调点列表</h2>
+        <span class="muted">跨遍拖动后，高亮项始终属于当前生效小节</span>
+      </div>
+      <div id="declarationList" class="decl-list"></div>
+    </section>
+
+    <section class="panel segments-panel">
+      <div class="panel-head">
+        <h2>24 段原始变音流</h2>
+        <span class="muted">点选一段，把进度拖到该段声明前后</span>
+      </div>
+      <div id="segments" class="segments"></div>
+    </section>
+
+    <section class="panel inspect-panel">
+      <div class="panel-head">
+        <h2>同一个键名在不同地方的实际音高</h2>
+        <label class="key-picker">键 <select id="keySelect"></select></label>
+      </div>
+      <div id="keyCompare" class="key-compare"></div>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-head">
+        <h2>逐拍音高对照表</h2>
+        <span id="tableCount" class="muted"></span>
+      </div>
+      <div class="table-scroll">
+        <table id="pitchTable">
+          <thead>
+            <tr><th>#</th><th>拍</th><th>小节</th><th>遍</th><th>键名</th><th>变音</th><th>MIDI</th><th>频率</th><th>生效</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel log-panel">
+      <div class="panel-head"><h2>流式读取器状态</h2></div>
+      <div class="log-grid">
+        <div>已确认事件 <strong id="eventCount">0</strong></div>
+        <div>待定 token <code id="pendingToken">—</code></div>
+        <div>错误 <strong id="errorCount">0</strong></div>
+      </div>
+      <div class="stream-controls">
+        <button id="streamStep">单字节喂入</button>
+        <button id="streamPlay">连播</button>
+        <button id="streamReset">重置</button>
+        <span id="streamStatus" class="muted"></span>
+      </div>
+      <div id="streamFeed" class="stream-feed"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

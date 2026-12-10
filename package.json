@@ -1,0 +1,16 @@
+{
+  "name": "accidental-scoreboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Step-replay electronic score board for accidental declarations",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:browser": "node test/browser.smoke.mjs && node test/browser.audio.mjs",
+    "serve": "node tools/serve.js",
+    "gen:fixtures": "node tools/gen-fixtures.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

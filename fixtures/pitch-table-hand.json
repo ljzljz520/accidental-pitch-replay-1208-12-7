@@ -1,0 +1,41 @@
+{
+  "description": "Hand-computed per-beat pitches for fixtures/score-24.txt. Written from the notation rules, not from the parser: each segment repeats twice, notes are [K+A, K(inherit), K=(natural), K(inherit)], and the accidental is effective only in the pass named by the segment's scope.",
+  "rules": {
+    "segments": 24,
+    "notesPerMeasure": 4,
+    "passes": 2,
+    "scopePasses": { "first": [0], "last": [1], "all": [0, 1] },
+    "keys": [60, 62, 64, 65, 67, 69, 71, 72],
+    "scopes": ["first", "last", "all", "first", "last", "all", "first", "last"],
+    "accidentals": [1, -1]
+  },
+  "expected": [
+    { "segment": 0, "key": 60, "scope": "first", "accidental": 1, "passes": [[61, 61, 60, 60], [60, 60, 60, 60]] },
+    { "segment": 1, "key": 62, "scope": "last", "accidental": -1, "passes": [[62, 62, 62, 62], [61, 61, 62, 62]] },
+    { "segment": 2, "key": 64, "scope": "all", "accidental": 1, "passes": [[65, 65, 64, 64], [65, 65, 64, 64]] },
+    { "segment": 3, "key": 65, "scope": "first", "accidental": -1, "passes": [[64, 64, 65, 65], [65, 65, 65, 65]] },
+    { "segment": 4, "key": 67, "scope": "last", "accidental": 1, "passes": [[67, 67, 67, 67], [68, 68, 67, 67]] },
+    { "segment": 5, "key": 69, "scope": "all", "accidental": -1, "passes": [[68, 68, 69, 69], [68, 68, 69, 69]] },
+    { "segment": 6, "key": 71, "scope": "first", "accidental": 1, "passes": [[72, 72, 71, 71], [71, 71, 71, 71]] },
+    { "segment": 7, "key": 72, "scope": "last", "accidental": -1, "passes": [[72, 72, 72, 72], [71, 71, 72, 72]] },
+    { "segment": 8, "key": 60, "scope": "first", "accidental": 1, "passes": [[61, 61, 60, 60], [60, 60, 60, 60]] },
+    { "segment": 9, "key": 62, "scope": "last", "accidental": -1, "passes": [[62, 62, 62, 62], [61, 61, 62, 62]] },
+    { "segment": 10, "key": 64, "scope": "all", "accidental": 1, "passes": [[65, 65, 64, 64], [65, 65, 64, 64]] },
+    { "segment": 11, "key": 65, "scope": "first", "accidental": -1, "passes": [[64, 64, 65, 65], [65, 65, 65, 65]] },
+    { "segment": 12, "key": 67, "scope": "last", "accidental": 1, "passes": [[67, 67, 67, 67], [68, 68, 67, 67]] },
+    { "segment": 13, "key": 69, "scope": "all", "accidental": -1, "passes": [[68, 68, 69, 69], [68, 68, 69, 69]] },
+    { "segment": 14, "key": 71, "scope": "first", "accidental": 1, "passes": [[72, 72, 71, 71], [71, 71, 71, 71]] },
+    { "segment": 15, "key": 72, "scope": "last", "accidental": -1, "passes": [[72, 72, 72, 72], [71, 71, 72, 72]] },
+    { "segment": 16, "key": 60, "scope": "first", "accidental": 1, "passes": [[61, 61, 60, 60], [60, 60, 60, 60]] },
+    { "segment": 17, "key": 62, "scope": "last", "accidental": -1, "passes": [[62, 62, 62, 62], [61, 61, 62, 62]] },
+    { "segment": 18, "key": 64, "scope": "all", "accidental": 1, "passes": [[65, 65, 64, 64], [65, 65, 64, 64]] },
+    { "segment": 19, "key": 65, "scope": "first", "accidental": -1, "passes": [[64, 64, 65, 65], [65, 65, 65, 65]] },
+    { "segment": 20, "key": 67, "scope": "last", "accidental": 1, "passes": [[67, 67, 67, 67], [68, 68, 67, 67]] },
+    { "segment": 21, "key": 69, "scope": "all", "accidental": -1, "passes": [[68, 68, 69, 69], [68, 68, 69, 69]] },
+    { "segment": 22, "key": 71, "scope": "first", "accidental": 1, "passes": [[72, 72, 71, 71], [71, 71, 71, 71]] },
+    { "segment": 23, "key": 72, "scope": "last", "accidental": -1, "passes": [[72, 72, 72, 72], [71, 71, 72, 72]] }
+  ],
+  "totalNotes": 192,
+  "effectiveDeclarations": 60,
+  "skippedDeclarations": 36
+}
