@@ -28,6 +28,7 @@ export class ScoreParser {
     this.current = null;
     this.tempo = DEFAULT_TEMPO;
     this.meter = DEFAULT_METER;
+    this.meterLabel = "4/4";
     this.pendingScope = null;
 
     this.notatedCursor = 0;
@@ -161,6 +162,7 @@ export class ScoreParser {
       const beats = match ? (Number(match[1]) / Number(match[2])) * 4 : NaN;
       if (Number.isFinite(beats) && beats > 0) {
         this.meter = beats;
+        this.meterLabel = value;
         this.directives.push({ kind, value });
       } else {
         this.recordError("bad-meter", token);
@@ -184,6 +186,7 @@ export class ScoreParser {
     this.current = null;
     measure.tempo = this.tempo;
     measure.meterBeats = this.meter;
+    measure.meterLabel = this.meterLabel;
     measure.lengthBeats = Math.max(measure.beatSum, this.meter);
     measure.notatedBeatStart = this.notatedCursor;
     measure.sourceMeasureIndex = this.measureSerial++;
@@ -237,6 +240,7 @@ export class ScoreParser {
       endBeat: startBeat + measure.lengthBeats,
       tempo: measure.tempo,
       meterBeats: measure.meterBeats,
+      meterLabel: measure.meterLabel,
       beatCount: measure.beatSum,
       pass: context.pass,
       passCount: context.passCount,

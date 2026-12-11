@@ -6,7 +6,7 @@
   "description": "Step-replay electronic score board for accidental declarations",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "test:browser": "node test/browser.smoke.mjs && node test/browser.audio.mjs",
+    "test:browser": "node test/browser.smoke.mjs && node test/browser.audio.mjs && node test/browser.tuning.mjs",
     "serve": "node tools/serve.js",
     "gen:fixtures": "node tools/gen-fixtures.js"
   },

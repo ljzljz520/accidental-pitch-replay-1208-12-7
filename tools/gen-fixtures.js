@@ -79,5 +79,16 @@ const csvRows = table.map((row) =>
 );
 writeFileSync(join(root, "fixtures", "pitch-table.csv"), [csvHeader, ...csvRows].join("\n") + "\n");
 
+// Tuning-card acceptance fixture: 20 measures, one instrument per beat, all
+// the same model (key 60). Meter changes midway so card records prove they
+// capture the time signature in force at their own beat.
+const tuningLines = ["# 20 same-model instruments, one measure each, for tuning card dispatch.", "tempo:120", "meter:4/4"];
+for (let measure = 0; measure < 20; measure++) {
+  if (measure === 10) tuningLines.push("meter:3/4");
+  tuningLines.push(`k60:1 |`);
+}
+const tuningText = tuningLines.join("\n");
+writeFileSync(join(root, "fixtures", "score-tuning.txt"), tuningText + "\n");
+
 console.log(`wrote ${table.length} events, ${score.instances.length} measure instances, ${declarations.length} declarations`);
 console.log(`declarations effective: ${declarations.filter((d) => d.effective).length}, skipped: ${declarations.filter((d) => !d.effective).length}`);

@@ -111,6 +111,24 @@
       </div>
       <div id="streamFeed" class="stream-feed"></div>
     </section>
+
+    <section class="panel tuning-panel" id="tuningPanel">
+      <div class="panel-head">
+        <h2>调律师定音卡</h2>
+        <span class="muted">目标音按变音流当时状态读取 · 20 支同型号乐器</span>
+      </div>
+      <div class="tc-controls">
+        <button id="tcIssue">出 20 张卡</button>
+        <button id="tcTestAll" class="primary">初测 8 路样音</button>
+        <button id="tcRetune">走音件发回重调</button>
+        <button id="tcRetest">复测试音</button>
+        <button id="tcArchive">达标归档</button>
+        <button id="tcExport">导出留档 JSON</button>
+      </div>
+      <div id="tcSummary" class="tc-summary muted">尚未出单</div>
+      <div id="tcList" class="tc-list"></div>
+      <pre id="tcOutput" class="tc-output" hidden></pre>
+    </section>
   </main>
 
   <script type="module" src="./app.js"></script>

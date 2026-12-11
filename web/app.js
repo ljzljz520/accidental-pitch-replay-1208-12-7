@@ -13,6 +13,7 @@ import {
 } from "./board.js";
 import { ScoreParser } from "../src/engine.js";
 import { midiToFrequency } from "../src/pitch.js";
+import { initTuningPanel } from "./tuning.js";
 
 const COLORS = ["#5ec8ff", "#ffb545", "#6ee7a8", "#c792ff"];
 
@@ -70,6 +71,7 @@ async function boot() {
     pitchAtBeat: (beat, key) => pitchAtBeat(state.board, beat, key),
     jumpTargets: (beat) => jumpTargets(state.board, beat),
   };
+  window.__tuning = await initTuningPanel();
 }
 
 function bindEvents() {

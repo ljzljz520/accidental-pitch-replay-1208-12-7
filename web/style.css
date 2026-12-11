@@ -347,3 +347,40 @@ td.ineffective { color: var(--ineffective); }
   .decl-row { grid-template-columns: 70px 1fr 60px; }
   .decl-row .seg, .decl-row .freq { display: none; }
 }
+
+.tuning-panel .tc-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.tc-summary { margin: 6px 0 12px; font-size: 13px; }
+.tc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.tc-card {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-left-width: 3px;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.tc-card.status-issued { border-left-color: var(--muted); }
+.tc-card.status-needs-retune, .tc-card.status-retuning { border-left-color: var(--raise); }
+.tc-card.status-passed { border-left-color: var(--restore); }
+.tc-card.status-archived { border-left-color: var(--accent); }
+.tc-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.tc-id { font-weight: 700; }
+.tc-serial { color: var(--muted); font-size: 12px; }
+.tc-status { margin-left: auto; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #262d3a; }
+.tc-card.status-needs-retune .tc-status, .tc-card.status-retuning .tc-status { color: var(--raise); }
+.tc-card.status-passed .tc-status, .tc-card.status-archived .tc-status { color: var(--restore); }
+.tc-target { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.5; }
+.tc-rounds { display: flex; flex-wrap: wrap; gap: 6px; }
+.tc-round { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: #262d3a; }
+.tc-round.ok { color: var(--restore); }
+.tc-round.bad { color: var(--raise); }
+.tc-delta { margin-top: 8px; font-size: 12px; color: var(--accent); }
+.tc-output {
+  margin-top: 12px;
+  max-height: 320px;
+  overflow: auto;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 11px;
+}
